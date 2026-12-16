@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Şanslı Otomat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>🥤 Şanslı Otomat</h1>
+    <p>Bazı içecek otomatlarında para atınca ekranda rakamlar döner; hepsi aynı gelirse bir içecek bedava. Bu şans gerçekte ne kadar, içeceği bana kaça getiriyor, uzun süre kaybedince "artık çıkar" mı? Oynayarak ve hesaplayarak göreyim.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart" id="otomatKart">
+        <div class="otomat">
+          <div class="vitrin" aria-hidden="true">
+            <i style="--r:#c8322b"></i><i style="--r:#5fd7ff"></i><i style="--r:#ffcf3a"></i><i style="--r:#5fcf7a"></i><i style="--r:#ff8a3d"></i>
+            <i style="--r:#fff1d2"></i><i style="--r:#5fcf7a"></i><i style="--r:#c8322b"></i><i style="--r:#5fd7ff"></i><i style="--r:#ffcf3a"></i>
+          </div>
+          <div class="ekran" id="ekran" aria-live="polite" aria-label="Otomat ekranı"></div>
+          <p class="mesaj" id="mesaj">Para atınca rakamlar döner.</p>
+          <div class="dugmeler">
+            <button id="bas">🪙 Para at</button>
+            <button class="ikinci" id="on">10 kez</button>
+            <button class="ikinci" id="yuz">100 kez</button>
+            <button class="ikinci" id="bin">1.000 kez</button>
+          </div>
+        </div>
+        <div class="sayaclar" id="sayaclar"></div>
+        <div class="gecmis" id="gecmis" aria-label="Son çevirmeler"></div>
+        <div class="satir-alt">
+          <span class="not" id="seriNot"></span>
+          <button class="ikinci" id="sifirla">Sayaçları sıfırla</button>
+        </div>
+      </div>
+
+      <div class="kart" id="ayarKart">
+        <h2>Otomatın kuralı</h2>
+        <div class="ikili">
+          <label>Ne gelirse kazanırım?<select id="kural"></select></label>
+          <label>Ekranda kaç rakam var?<select id="hane"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label id="birNKutu">Kaçta bir kazandırıyor?<input id="birN" inputmode="numeric" autocomplete="off"></label>
+          <label>Bir içecek kaç lira?<input id="fiyat" inputmode="decimal" autocomplete="off"></label>
+        </div>
+        <label class="kutucuk"><input type="checkbox" id="zincir"> Bedava çıkan içecek de rakamları bir daha çevirsin</label>
+        <p class="not uyari" id="ayarHata" hidden></p>
+        <p class="not">Gerçek makinelerin içinde rakamlar her zaman dürüstçe dönmeyebilir; bazıları kazanma oranını kendisi ayarlar. Makinenin üstünde bir oran yazıyorsa "Makinenin yazdığı oran"ı seçip onu yazmalıyım.</p>
+      </div>
+    </section>
+
+    <section class="sag">
+      <div class="kart ozet" id="ozet" aria-live="polite"></div>
+
+      <div class="kart" id="kacKart">
+        <h2>Kaç kez para atmalıyım?</h2>
+        <label class="kaydir"><span>Para atma sayısı <b id="nYaz"></b></span><input type="range" id="n" min="1" max="100" value="10"></label>
+        <p class="sonuc" id="nSonuc"></p>
+        <svg id="egri" viewBox="0 0 400 170" role="img" aria-label="Para atma sayısına göre en az bir kez kazanma şansı"></svg>
+        <div class="hedefler" id="hedefler"></div>
+      </div>
+
+      <div class="kart" id="yanilgiKart">
+        <h2>Bu kadar kaybettim, artık çıkar mı?</h2>
+        <p class="not ust">Otomat hafızasız: her para atışta şans aynı. Bunu benim benzetimimle sınıyorum. Aşağıdaki sayılar, makineye çok kez para atıp üst üste kaybettikten sonraki ilk denemede ne olduğunu gösteriyor.</p>
+        <div id="seriler"></div>
+        <h3>Kaç kez atınca bir kazandım?</h3>
+        <svg id="histo" viewBox="0 0 400 170" role="img" aria-label="Kazançlar arası bekleme dağılımı"></svg>
+        <p class="not" id="histoNot"></p>
+      </div>
+
+      <p class="not dipnot">Bu bir hesap ve oyun; gerçek para harcatmaz. Rakamlar tarayıcının rastgele sayı üreticisiyle dönüyor. Benzetimler her seferinde aynı tohumla çalıştığı için sayfayı yenileyince aynı sonucu verir.</p>
+    </section>
+  </main>
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>
